@@ -1,0 +1,4 @@
+file: 1073.7 MB
+message mix: A=14357115 C=11747 D=13239930 E=510009 F=862325 H=8719 I=1051351 J=2 L=193725 P=110739 Q=8713 R=8714 S=3 U=2597010 V=1 X=1368388 Y=8735
+replayed 34337226 messages in 1.922s: 17.87M msgs/s, 56.0 ns/msg (best of 3)
+book: adds=15219440 execs=521756 cancels=1368388 deletes=13239930 replaces=2597010 unknown=0 live=1568863 books=8693

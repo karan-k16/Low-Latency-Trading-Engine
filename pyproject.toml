@@ -1,0 +1,30 @@
+[build-system]
+requires = ["scikit-build-core>=0.10", "pybind11>=2.13"]
+build-backend = "scikit_build_core.build"
+
+[project]
+name = "lle"
+version = "0.1.0"
+description = "Low-latency NASDAQ ITCH 5.0 engine: order books, replay and a queue-aware market-making backtester"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+
+[project.optional-dependencies]
+plot = ["matplotlib"]
+test = ["pytest"]
+
+[tool.scikit-build]
+cmake.build-type = "Release"
+build-dir = "build/python-{wheel_tag}"
+wheel.packages = ["python/lle"]
+sdist.exclude = ["data", "build", ".venv"]
+
+[tool.scikit-build.cmake.define]
+LLE_BUILD_PYTHON = "ON"
+LLE_BUILD_TESTS = "OFF"
+LLE_BUILD_BENCH = "OFF"
+LLE_BUILD_APPS = "OFF"
+
+[tool.pytest.ini_options]
+testpaths = ["python/tests"]

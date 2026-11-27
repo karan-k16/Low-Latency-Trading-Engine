@@ -1,0 +1,154 @@
+{
+  "version": 6,
+  "cmakeMinimumRequired": {
+    "major": 3,
+    "minor": 20,
+    "patch": 0
+  },
+  "configurePresets": [
+    {
+      "name": "base",
+      "hidden": true,
+      "binaryDir": "${sourceDir}/build/${presetName}",
+      "generator": "Unix Makefiles"
+    },
+    {
+      "name": "macos-release",
+      "inherits": "base",
+      "displayName": "macOS Release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Release"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "macos-ubsan",
+      "inherits": "base",
+      "displayName": "macOS Debug + UBSan (Apple's ASan runtime deadlocks at startup on macOS 27; use linux-asan)",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LLE_SANITIZE": "undefined",
+        "LLE_BUILD_BENCH": "OFF"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Darwin"
+      }
+    },
+    {
+      "name": "linux-asan",
+      "inherits": "base",
+      "displayName": "Linux Debug + ASan/UBSan",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "Debug",
+        "LLE_SANITIZE": "address,undefined",
+        "LLE_BUILD_BENCH": "OFF"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-release",
+      "inherits": "base",
+      "displayName": "Linux Release",
+      "cacheVariables": {
+        "CMAKE_BUILD_TYPE": "RelWithDebInfo"
+      },
+      "condition": {
+        "type": "equals",
+        "lhs": "${hostSystemName}",
+        "rhs": "Linux"
+      }
+    },
+    {
+      "name": "linux-dpdk",
+      "inherits": "linux-release",
+      "displayName": "Linux Release + DPDK",
+      "cacheVariables": {
+        "LLE_WITH_DPDK": "ON"
+      }
+    },
+    {
+      "name": "linux-profile",
+      "inherits": "linux-release",
+      "displayName": "Linux profiling (hot path not inlined, for flame graphs)",
+      "cacheVariables": {
+        "LLE_PROFILE_FRAMES": "ON",
+        "LLE_BUILD_TESTS": "OFF"
+      }
+    }
+  ],
+  "buildPresets": [
+    {
+      "name": "macos-release",
+      "configurePreset": "macos-release",
+      "jobs": 10
+    },
+    {
+      "name": "macos-ubsan",
+      "configurePreset": "macos-ubsan",
+      "jobs": 10
+    },
+    {
+      "name": "linux-asan",
+      "configurePreset": "linux-asan"
+    },
+    {
+      "name": "linux-release",
+      "configurePreset": "linux-release"
+    },
+    {
+      "name": "linux-dpdk",
+      "configurePreset": "linux-dpdk"
+    },
+    {
+      "name": "linux-profile",
+      "configurePreset": "linux-profile"
+    }
+  ],
+  "testPresets": [
+    {
+      "name": "macos-release",
+      "configurePreset": "macos-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "macos-ubsan",
+      "configurePreset": "macos-ubsan",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-asan",
+      "configurePreset": "linux-asan",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-release",
+      "configurePreset": "linux-release",
+      "output": {
+        "outputOnFailure": true
+      }
+    },
+    {
+      "name": "linux-dpdk",
+      "configurePreset": "linux-dpdk",
+      "output": {
+        "outputOnFailure": true
+      }
+    }
+  ]
+}

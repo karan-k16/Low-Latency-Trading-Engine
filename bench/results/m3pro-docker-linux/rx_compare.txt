@@ -1,0 +1,16 @@
+== dpdk (net_pcap PMD)
+processed 1000061 messages in 0.118s (8.50M msgs/s), mode=inline, affinity=linux: pthread_setaffinity_np + SCHED_FIFO
+mold: packets=250017 messages=1000061 heartbeats=0 gaps=0 missed=0 dups=0 malformed=0 eos=1
+latency (rx -> book updated): n=1000061 p50=167ns p90=292ns p99=542ns p99.9=4625ns p99.99=24500ns max=105625ns mean=202.0ns
+dpdk port 0 (net_pcap0): ipackets=250017 imissed=0 ierrors=0 rx_nombuf=0
+
+== pcap reader
+processed 1000061 messages in 0.067s (14.89M msgs/s), mode=inline, affinity=linux: pthread_setaffinity_np + SCHED_FIFO
+mold: packets=250017 messages=1000061 heartbeats=0 gaps=0 missed=0 dups=0 malformed=0 eos=1
+latency (rx -> book updated): n=1000061 p50=167ns p90=250ns p99=458ns p99.9=6958ns p99.99=23167ns max=71583ns mean=181.5ns
+
+== kernel UDP multicast socket @ 500000 msgs/s
+processed 1000061 messages in 2.699s (0.37M msgs/s), mode=inline, affinity=linux: pthread_setaffinity_np + SCHED_FIFO
+mold: packets=250017 messages=1000061 heartbeats=0 gaps=0 missed=0 dups=0 malformed=0 eos=1
+latency (rx -> book updated): n=1000061 p50=208ns p90=333ns p99=667ns p99.9=67000ns p99.99=124667ns max=183833ns mean=364.9ns
+

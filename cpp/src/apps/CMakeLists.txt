@@ -1,0 +1,5 @@
+foreach(app feed_handler itch_replay backtest_cli)
+  add_executable(${app} ${app}.cpp)
+  target_link_libraries(${app} PRIVATE lle::lle)
+  target_include_directories(${app} PRIVATE ${CMAKE_CURRENT_SOURCE_DIR})
+endforeach()

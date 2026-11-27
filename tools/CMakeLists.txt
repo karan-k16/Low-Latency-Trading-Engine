@@ -1,0 +1,5 @@
+foreach(tool itch_gen mcast_publisher)
+  add_executable(${tool} ${tool}.cpp)
+  target_link_libraries(${tool} PRIVATE lle::lle)
+  target_include_directories(${tool} PRIVATE ${PROJECT_SOURCE_DIR}/cpp/src/apps)
+endforeach()

@@ -1,0 +1,9 @@
+source: synthetic(5000000 msgs, 16 symbols)
+messages=5000109 packets=1250028 (4.00 msgs/packet), 181.8 MB
+clock: 1.000 ns/tick (resolution ~42.0 ns), affinity: macos: no hard affinity; QOS_CLASS_USER_INTERACTIVE hint, sched: default, cpus=11
+inline throughput:                 27.97M msgs/s (35.7 ns/msg, best of 1)
+per-message service time:          p50=     84 p90=    125 p99=    209 p99.9=    374 p99.99=     604 max=    30267 mean=   89.5 ns (n=5000109)
+inline wire-to-book:               p50=    167 p90=    251 p99=    334 p99.9=    458 p99.99=     748 max=    29101 mean=  149.9 ns (n=5000109)
+pipeline wire-to-book @1.0M/s:     p50=    334 p90=    588 p99=9633792 p99.9=21889024 p99.99=31064064 max= 32840331 mean=172918.5 ns (n=5000109)
+pipeline delivered rate:           1.00M msgs/s, backpressure spins=0
+pipeline max throughput:           20.72M msgs/s

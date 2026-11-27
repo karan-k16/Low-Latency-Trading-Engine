@@ -1,0 +1,96 @@
+{
+  "source": "synthetic(5000000 msgs, 16 symbols)",
+  "runs": 5,
+  "messages": 5000109,
+  "inline_throughput_mps": {
+    "median": 28949344,
+    "min": 23090112,
+    "max": 29414194
+  },
+  "pipeline_max_throughput_mps": {
+    "median": 14068008,
+    "min": 13742917,
+    "max": 17993053
+  },
+  "service_time": {
+    "p50": {
+      "median": 125,
+      "min": 125,
+      "max": 125
+    },
+    "p90": {
+      "median": 167,
+      "min": 167,
+      "max": 167
+    },
+    "p99": {
+      "median": 250,
+      "min": 250,
+      "max": 292
+    },
+    "p99_9": {
+      "median": 375,
+      "min": 375,
+      "max": 708
+    },
+    "p99_99": {
+      "median": 1667,
+      "min": 1583,
+      "max": 16083
+    }
+  },
+  "inline_wire_to_book": {
+    "p50": {
+      "median": 167,
+      "min": 167,
+      "max": 167
+    },
+    "p90": {
+      "median": 250,
+      "min": 250,
+      "max": 250
+    },
+    "p99": {
+      "median": 375,
+      "min": 375,
+      "max": 375
+    },
+    "p99_9": {
+      "median": 542,
+      "min": 542,
+      "max": 2083
+    },
+    "p99_99": {
+      "median": 2042,
+      "min": 1958,
+      "max": 5042
+    }
+  },
+  "pipeline_wire_to_book": {
+    "p50": {
+      "median": 333,
+      "min": 333,
+      "max": 333
+    },
+    "p90": {
+      "median": 542,
+      "min": 542,
+      "max": 583
+    },
+    "p99": {
+      "median": 1042,
+      "min": 750,
+      "max": 33500
+    },
+    "p99_9": {
+      "median": 37500,
+      "min": 3542,
+      "max": 1168000
+    },
+    "p99_99": {
+      "median": 321333,
+      "min": 19417,
+      "max": 1760000
+    }
+  }
+}

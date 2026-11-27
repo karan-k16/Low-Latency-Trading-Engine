@@ -1,0 +1,96 @@
+{
+  "source": "data/01302019.itch",
+  "runs": 5,
+  "messages": 34337226,
+  "inline_throughput_mps": {
+    "median": 13430120,
+    "min": 10531617,
+    "max": 15244450
+  },
+  "pipeline_max_throughput_mps": {
+    "median": 8617032,
+    "min": 7889568,
+    "max": 8973359
+  },
+  "service_time": {
+    "p50": {
+      "median": 125,
+      "min": 125,
+      "max": 125
+    },
+    "p90": {
+      "median": 292,
+      "min": 292,
+      "max": 375
+    },
+    "p99": {
+      "median": 542,
+      "min": 500,
+      "max": 625
+    },
+    "p99_9": {
+      "median": 2042,
+      "min": 875,
+      "max": 3125
+    },
+    "p99_99": {
+      "median": 4583,
+      "min": 3750,
+      "max": 22500
+    }
+  },
+  "inline_wire_to_book": {
+    "p50": {
+      "median": 208,
+      "min": 208,
+      "max": 250
+    },
+    "p90": {
+      "median": 542,
+      "min": 500,
+      "max": 625
+    },
+    "p99": {
+      "median": 917,
+      "min": 875,
+      "max": 1958
+    },
+    "p99_9": {
+      "median": 2667,
+      "min": 2375,
+      "max": 6875
+    },
+    "p99_99": {
+      "median": 7042,
+      "min": 5167,
+      "max": 40500
+    }
+  },
+  "pipeline_wire_to_book": {
+    "p50": {
+      "median": 500,
+      "min": 458,
+      "max": 500
+    },
+    "p90": {
+      "median": 1458,
+      "min": 1042,
+      "max": 1625
+    },
+    "p99": {
+      "median": 17322667,
+      "min": 880000,
+      "max": 28842667
+    },
+    "p99_9": {
+      "median": 72021333,
+      "min": 10538667,
+      "max": 111274667
+    },
+    "p99_99": {
+      "median": 76117333,
+      "min": 34304000,
+      "max": 120832000
+    }
+  }
+}

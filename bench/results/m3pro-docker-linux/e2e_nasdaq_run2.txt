@@ -1,0 +1,9 @@
+source: data/01302019.itch
+messages=34337226 packets=8584307 (4.00 msgs/packet), 1245.4 MB
+clock: 41.667 ns/tick (resolution ~41.7 ns), affinity: linux: pthread_setaffinity_np + SCHED_FIFO, cpus=11
+inline throughput:                 15.24M msgs/s (65.6 ns/msg, best of 1)
+per-message service time:          p50=    125 p90=    292 p99=    500 p99.9=   1000 p99.99=    3750 max=  6094792 mean=  150.3 ns (n=34337226)
+inline wire-to-book:               p50=    208 p90=    500 p99=    875 p99.9=   2667 p99.99=    7042 max=   618250 mean=  270.4 ns (n=34337226)
+pipeline wire-to-book @1.0M/s:     p50=    500 p90=   1500 p99=28842667 p99.9=111274667 p99.99=120832000 max=122787042 mean=896157.0 ns (n=34337226)
+pipeline delivered rate:           1.00M msgs/s, backpressure spins=75576598
+pipeline max throughput:           7.89M msgs/s

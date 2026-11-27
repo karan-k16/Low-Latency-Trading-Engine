@@ -1,0 +1,17 @@
+sampling event: cpu-clock
+[ perf record: Woken up 8 times to write data ]
+[ perf record: Captured and wrote 1.805 MB /tmp/tmp.2koBxVXKME/perf.data (13308 samples) ]
+    26.04%  [.] lle::book::OrderBook::position(std::vector<lle::book::OrderBook::LevelRef, std::allocator<lle::book::OrderBook::LevelRef> > const&, unsigned int
+    17.17%  [.] lle::U64HashMap<lle::book::Order*>::insert(unsigned long, lle::book::Order*)                                                                    
+    12.38%  [.] lle::book::OrderBook::remove(lle::book::Order*)                                                                                                 
+     6.74%  [.] lle::U64HashMap<lle::book::Order*>::take(unsigned long, lle::book::Order*&)                                                                     
+     5.72%  [.] lle::U64HashMap<lle::book::Order*>::erase_at(unsigned long)                                                                                     
+     4.84%  [.] bool lle::itch::parse_message<lle::book::BookManager>(unsigned char const*, unsigned long, lle::book::BookManager&)                             
+     3.49%  [.] lle::book::OrderBook::find_or_create_level(lle::book::Side, unsigned int)                                                                       
+     1.79%  [.] lle::itch::Reader::u32(unsigned int&)                                                                                                           
+     1.68%  [.] lle::load_be16(unsigned char const*)                                                                                                            
+     1.68%  [.] void lle::itch::detail::StreamCursor::step<lle::itch::parse_stream<lle::book::BookManager>(unsigned char const*, unsigned long, lle::book::BookM
+     1.50%  [.] lle::itch::Reader::u16(unsigned short&)                                                                                                         
+     1.25%  [.] lle::book::BookManager::add_order(unsigned short, unsigned long, lle::book::Side, unsigned int, unsigned int, unsigned long) [clone .isra.0]    
+     1.20%  [.] bool lle::itch::parse_message<(anonymous namespace)::Counter>(unsigned char const*, unsigned long, (anonymous namespace)::Counter&)             
+wrote docs/flamegraph_nasdaq_replay.svg

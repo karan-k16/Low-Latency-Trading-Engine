@@ -1,0 +1,9 @@
+source: data/01302019.itch
+messages=34337226 packets=8584307 (4.00 msgs/packet), 1245.4 MB
+clock: 1.000 ns/tick (resolution ~42.0 ns), affinity: macos: no hard affinity; QOS_CLASS_USER_INTERACTIVE hint, sched: default, cpus=11
+inline throughput:                 14.45M msgs/s (69.2 ns/msg, best of 1)
+per-message service time:          p50=    125 p90=    294 p99=    540 p99.9=   1080 p99.99=    7072 max=   608727 mean=  137.1 ns (n=34337226)
+inline wire-to-book:               p50=    209 p90=    502 p99=    916 p99.9=   2896 p99.99=    8896 max=   251016 mean=  254.0 ns (n=34337226)
+pipeline wire-to-book @1.0M/s:     p50=    418 p90=    956 p99=   7456 p99.9=6979584 p99.99=26869760 max= 27859549 mean=18019.8 ns (n=34337226)
+pipeline delivered rate:           1.00M msgs/s, backpressure spins=0
+pipeline max throughput:           10.76M msgs/s

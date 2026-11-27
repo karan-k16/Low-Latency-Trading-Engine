@@ -1,0 +1,16 @@
+------------------------------------------------------------------------------------------
+Benchmark                                Time             CPU   Iterations UserCounters...
+------------------------------------------------------------------------------------------
+BM_DecodeAddOrder                     1.36 ns         1.35 ns    314079746 items_per_second=738.259M/s
+BM_ParseStreamDecodeAll               11.9 ms         11.9 ms           35 bytes_per_second=4.92219Gi/s items_per_second=168.522M/s
+BM_BookManagerReplay/real_time        47.4 ms         47.4 ms            8 items_per_second=42.1674M/s
+BM_BookAddDeleteNearTouch             43.0 ns         42.9 ns      9563059 items_per_second=46.5928M/s
+BM_U64HashMapInsertErase              13.0 ns         13.0 ns     32582134 items_per_second=153.944M/s
+BM_StdUnorderedMapInsertErase         23.6 ns         23.5 ns     17890383 items_per_second=85.1096M/s
+BM_PoolAllocFree                      2.55 ns         2.54 ns    161440355 items_per_second=393.033M/s
+BM_NewDelete                          17.1 ns         17.1 ns     23907240 items_per_second=58.5493M/s
+BM_SpscSingleThreadPushPop            2.21 ns         2.21 ns    189364052 items_per_second=452.548M/s
+BM_SpscCrossThread64B/real_time       14.7 ms         14.6 ms           28 items_per_second=136.452M/s
+BM_MoldSessionPackets                 4.20 ms         4.19 ms           85 items_per_second=477.27M/s
+BM_ClockCycles                        9.71 ns         9.70 ns     43292274
+BM_ClockNowNs                         9.44 ns         9.43 ns     44314081

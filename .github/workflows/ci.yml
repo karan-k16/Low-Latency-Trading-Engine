@@ -1,0 +1,92 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  linux:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset linux-release
+      - name: Build
+        run: cmake --build --preset linux-release -j"$(nproc)"
+      - name: Unit tests
+        run: ctest --preset linux-release
+      - name: Smoke test tools and benchmarks
+        run: |
+          B=build/linux-release
+          mkdir -p data
+          $B/tools/itch_gen --out data/ci.itch --messages 200000 --symbols 8
+          $B/tools/itch_gen --pcap data/ci.pcap --messages 200000 --symbols 8 --per-packet 4
+          $B/cpp/src/apps/itch_replay data/ci.itch --book AAPL --depth 3
+          $B/cpp/src/apps/feed_handler --pcap data/ci.pcap --mode pipeline --rx-cpu 0 --book-cpu 1 --latency --top 3
+          $B/cpp/src/apps/backtest_cli data/ci.itch --symbol AAPL
+          $B/bench/e2e_latency --messages 200000 --passes 1 --rx-cpu 0 --book-cpu 1
+          $B/bench/lle_bench --benchmark_min_time=0.01s
+
+  linux-sanitizers:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset linux-asan
+      - name: Build tests
+        run: cmake --build --preset linux-asan -j"$(nproc)" --target lle_tests
+      - name: ASan + UBSan tests
+        env:
+          ASAN_OPTIONS: detect_stack_use_after_return=0:detect_leaks=1:abort_on_error=1
+        run: ./build/linux-asan/tests/lle_tests --gtest_brief=1
+
+  dpdk:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install DPDK
+        run: sudo apt-get update && sudo apt-get install -y --no-install-recommends dpdk dpdk-dev libdpdk-dev libpcap-dev libnuma-dev pkg-config
+      - name: Configure
+        run: cmake --preset linux-dpdk
+      - name: Build
+        run: cmake --build --preset linux-dpdk -j"$(nproc)"
+      - name: DPDK net_pcap replay through the feed handler
+        run: |
+          B=build/linux-dpdk
+          mkdir -p data
+          $B/tools/itch_gen --pcap data/dpdk_ci.pcap --messages 200000 --per-packet 4
+          sudo $B/cpp/src/apps/feed_handler \
+            --dpdk "-l 0-1 --no-huge --no-pci -m 512 --vdev=net_pcap0,rx_pcap=data/dpdk_ci.pcap" \
+            --mode pipeline --rx-cpu 0 --book-cpu 1 --latency --idle-exit-ms 1000 --top 3 | tee dpdk.log
+          grep -q "gaps=0" dpdk.log && grep -q "messages=200" dpdk.log
+
+  macos:
+    runs-on: macos-14
+    steps:
+      - uses: actions/checkout@v4
+      - name: Configure
+        run: cmake --preset macos-release
+      - name: Build
+        run: cmake --build --preset macos-release -j"$(sysctl -n hw.ncpu)"
+      - name: Unit tests
+        run: ctest --preset macos-release
+
+  python:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-24.04, macos-14]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Build and install
+        run: python -m pip install -v ".[test]"
+      - name: pytest
+        run: python -m pytest -q

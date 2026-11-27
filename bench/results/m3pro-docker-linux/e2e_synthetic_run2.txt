@@ -1,0 +1,9 @@
+source: synthetic(5000000 msgs, 16 symbols)
+messages=5000109 packets=1250028 (4.00 msgs/packet), 181.7 MB
+clock: 41.667 ns/tick (resolution ~41.7 ns), affinity: linux: pthread_setaffinity_np + SCHED_FIFO, cpus=11
+inline throughput:                 28.60M msgs/s (35.0 ns/msg, best of 1)
+per-message service time:          p50=    125 p90=    167 p99=    250 p99.9=    375 p99.99=    1917 max=   119792 mean=   96.5 ns (n=5000109)
+inline wire-to-book:               p50=    167 p90=    250 p99=    375 p99.9=    583 p99.99=    1958 max=    20750 mean=  166.5 ns (n=5000109)
+pipeline wire-to-book @1.0M/s:     p50=    333 p90=    542 p99=    750 p99.9=   3542 p99.99=   19417 max=    88417 mean=  356.2 ns (n=5000109)
+pipeline delivered rate:           1.00M msgs/s, backpressure spins=0
+pipeline max throughput:           17.65M msgs/s
